@@ -699,12 +699,12 @@ async function enterMap(){
     const hr=home.getBoundingClientRect();
     home.style.transformOrigin=`${r.left-hr.left+r.width/2}px ${r.top-hr.top+r.height/2}px`;
     home.style.willChange='transform';
-    home.animate([{transform:'scale(1)'},{transform:'scale(3.4)'}],{duration:650,delay:480,easing:'cubic-bezier(.45,0,.85,.45)',fill:'forwards'});
+    home.animate([{transform:'scale(1)'},{transform:'scale(3.4)'}],{duration:400,delay:800,easing:'cubic-bezier(.45,0,.85,.45)',fill:'forwards'});
   }
   w.style.visibility='visible';
-  w.querySelector('.wb').animate([{opacity:0},{opacity:1}],{duration:350,delay:520,easing:'ease-in-out',fill:'forwards'});
-  WL().forEach((c,i)=>c.animate([{opacity:0,transform:ROT[i]+'scale(.85)'},{opacity:1,transform:ROT[i]+'scale(1)',offset:.45},{opacity:1,transform:ROT[i]+'scale(1.25)'}],{duration:1150,delay:i*40,easing:'cubic-bezier(.3,.1,.4,1)',fill:'forwards'}));
-  await sleep(1150);
+  w.querySelector('.wb').animate([{opacity:0},{opacity:1}],{duration:320,delay:100,easing:'ease-in-out',fill:'forwards'});
+  WL().forEach((c,i)=>c.animate([{opacity:0,transform:ROT[i]+'scale(.85)'},{opacity:1,transform:ROT[i]+'scale(1)',offset:.4},{opacity:1,transform:ROT[i]+'scale(1.25)'}],{duration:1150,delay:i*30,easing:'cubic-bezier(.3,.1,.4,1)',fill:'forwards'}));
+  await sleep(1200);
   location.hash='trouver';
 }
 function revealMap(){
