@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row h3{font-weight:200;font-size:clamp(28px,4vw,54px);line-height:1;flex:1}
 .row .mo{font-size:11px;letter-spacing:.22em;font-weight:400;text-transform:uppercase;color:var(--olive)}
 .row .pm{width:38px;height:38px;border:1px solid var(--bord);border-radius:50%;position:relative;flex:none;transition:background .4s,transform .6s var(--ease)}
-.row .pm:before,.row .pm:after{content:"";position:absolute;left:11px;right:11px;top:18px;height:1px;background:var(--bord);transition:transform .5s var(--ease),background .4s}
+.row .pm:before,.row .pm:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1px;margin:-.5px 0 0 -8px;background:var(--bord);transition:transform .5s var(--ease),background .4s}
 .row .pm:after{transform:rotate(90deg)}
 .row.open .pm{background:var(--bord);transform:rotate(180deg)}.row.open .pm:before,.row.open .pm:after{background:var(--cream)}.row.open .pm:after{transform:rotate(0)}
 .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
@@ -269,14 +269,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mk:hover .bub{transform:translateX(-50%) translateY(-3px)}
 .mk .pr{position:absolute;left:50%;bottom:-6px;width:60px;height:16px;margin-left:-30px;border:1.6px solid #3E0202;border-radius:50%;animation:pr 2.4s ease-out infinite;pointer-events:none}
 @keyframes pr{0%{box-shadow:0 0 0 0 rgba(62,2,2,.35)}100%{box-shadow:0 0 0 22px rgba(62,2,2,0)}}
-.mx{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid #3E0202;background:transparent;color:#3E0202;font-size:22px;line-height:1;cursor:pointer}
+.mx{display:flex;align-items:center;justify-content:center;padding:0;position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid #3E0202;background:transparent;color:#3E0202;font-size:22px;line-height:1;cursor:pointer}
 .mx:hover{background:#3E0202;color:#FCEEC1}
 .mcard[hidden]{display:none}
 .mcard{position:absolute;left:clamp(16px,3vw,40px);top:calc(64px + clamp(16px,3vw,36px));animation:vin .5s var(--ease) both;z-index:12;background:rgba(252,238,193,.94);border:1.5px solid #3E0202;border-radius:22px;padding:24px 26px 26px;width:min(330px,calc(100vw - 32px));color:#3E0202;backdrop-filter:blur(3px)}
 .mcard h2{font-family:Hand;font-weight:400;line-height:1.05;margin:10px 0 12px;padding-right:34px;overflow-wrap:break-word}.mcard{box-sizing:border-box;overflow:hidden}.mcard p{overflow-wrap:anywhere}
 .mcard p{font-size:15px;line-height:1.55;margin:0 0 6px}.mcard .soft{opacity:.65;margin-bottom:0}.mcard .soft:empty{display:none}
 .mctl{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(24px,5vh,56px);z-index:4;display:flex;flex-direction:column;gap:10px}
-.mctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid #3E0202;background:#FCEEC1;color:#3E0202;font-size:26px;line-height:1;cursor:pointer;font-family:Inter,sans-serif;font-weight:300;transition:background .2s,color .2s}
+.mctl button{display:flex;align-items:center;justify-content:center;padding:0;width:48px;height:48px;border-radius:50%;border:1.5px solid #3E0202;background:#FCEEC1;color:#3E0202;font-size:26px;line-height:1;cursor:pointer;font-family:Inter,sans-serif;font-weight:300;transition:background .2s,color .2s}
 .mctl button:hover{background:#3E0202;color:#FCEEC1}
 .mscale{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(24px,5vh,56px);z-index:4;font-family:Hand;color:#3E0202;font-size:18px;display:flex;align-items:flex-end;gap:10px;text-shadow:0 0 6px #FCEEC1,0 0 6px #FCEEC1}
 .mscale i{display:block;height:9px;border:1.6px solid #3E0202;border-top:0}
@@ -419,14 +419,14 @@ window.castInit=function(el){['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZA
     <canvas id="mapc" aria-label="Map interactive de Monaco"></canvas>
     <div id="mks"></div>
     <div class="mcard" id="mcard" hidden>
-      <button class="mx" id="mx" aria-label="Fermer">×</button>
+      <button class="mx" id="mx" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l10 10M16 6L6 16"/></svg></button>
       <div class="k" id="mk">Nous trouver</div>
       <h2 id="mh"></h2>
       <p id="mp"></p>
       <p class="soft" id="ms"></p>
       <div id="mlk" hidden><a class="clink" href="#contact">Nous contacter</a><a class="clink" href="tel:+37799000000">+377 99 00 00 00</a></div>
     </div>
-    <div class="mctl"><button id="zh2" aria-label="Recentrer sur Joya" title="Recentrer sur Joya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="zi" aria-label="Zoomer">+</button><button id="zo" aria-label="Dézoomer">−</button></div>
+    <div class="mctl"><button id="zh2" aria-label="Recentrer sur Joya" title="Recentrer sur Joya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="zi" aria-label="Zoomer"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M11 4v14M4 11h14"/></svg></button><button id="zo" aria-label="Dézoomer"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 11h14"/></svg></button></div>
     <div class="mscale"><i id="msb"></i><span id="msl"></span></div>
     <div class="mhint" id="mhint">Glisse pour te déplacer · molette pour zoomer · touche un dessin</div>
   </section>
