@@ -698,12 +698,13 @@ async function enterMap(){
     if(r.top<70||r.bottom>innerHeight-20){card.scrollIntoView({behavior:'smooth',block:'center'});await sleep(800);r=card.getBoundingClientRect()}
     const hr=home.getBoundingClientRect();
     home.style.transformOrigin=`${r.left-hr.left+r.width/2}px ${r.top-hr.top+r.height/2}px`;
-    home.animate([{transform:'scale(1)',filter:'blur(0px)'},{transform:'scale(1.3)',filter:'blur(0px)',offset:.35},{transform:'scale(4)',filter:'blur(6px)'}],{duration:750,easing:'cubic-bezier(.55,0,.85,.6)',fill:'forwards'});
+    home.style.willChange='transform';
+    home.animate([{transform:'scale(1)'},{transform:'scale(3.4)'}],{duration:700,delay:200,easing:'cubic-bezier(.45,0,.85,.45)',fill:'forwards'});
   }
   w.style.visibility='visible';
-  w.querySelector('.wb').animate([{opacity:0},{opacity:1}],{duration:300,delay:380,fill:'forwards'});
-  WL().forEach((c,i)=>c.animate([{opacity:0,transform:ROT[i]+'scale(.7)',filter:'blur(8px)'},{opacity:1,transform:ROT[i]+'scale(1.1)',filter:'blur(0px)'}],{duration:500,delay:180+i*50,easing:'ease-out',fill:'forwards'}));
-  await sleep(800);
+  w.querySelector('.wb').animate([{opacity:0},{opacity:1}],{duration:350,delay:330,easing:'ease-in-out',fill:'forwards'});
+  WL().forEach((c,i)=>c.animate([{opacity:0,transform:ROT[i]+'scale(.85)'},{opacity:1,transform:ROT[i]+'scale(1)',offset:.3},{opacity:1,transform:ROT[i]+'scale(1.25)'}],{duration:950,delay:i*40,easing:'cubic-bezier(.3,.1,.4,1)',fill:'forwards'}));
+  await sleep(880);
   location.hash='trouver';
 }
 function revealMap(){
@@ -714,7 +715,7 @@ function revealMap(){
   w.querySelector('.wb').style.opacity=1;
   w.querySelector('.wb').animate([{opacity:1},{opacity:1,offset:.3},{opacity:0}],{duration:650,delay:80,easing:'ease-in',fill:'both'});
   const dir=[[-22,-8],[22,6],[0,-24]];
-  WL().forEach((c,i)=>c.animate([{opacity:1,transform:ROT[i]+'translate(0,0) scale(1.1)',filter:'blur(0px)'},{opacity:.9,transform:ROT[i]+`translate(${dir[i][0]*.4}%,${dir[i][1]*.4}%) scale(1.8)`,filter:'blur(5px)',offset:.5},{opacity:0,transform:ROT[i]+`translate(${dir[i][0]}%,${dir[i][1]}%) scale(3.2)`,filter:'blur(14px)'}],{duration:1250,delay:i*40,easing:'cubic-bezier(.4,.05,.25,1)',fill:'both'}));
+  WL().forEach((c,i)=>c.animate([{opacity:1,transform:ROT[i]+'translate(0,0) scale(1.25)',filter:'blur(0px)'},{opacity:.9,transform:ROT[i]+`translate(${dir[i][0]*.4}%,${dir[i][1]*.4}%) scale(1.8)`,filter:'blur(5px)',offset:.5},{opacity:0,transform:ROT[i]+`translate(${dir[i][0]}%,${dir[i][1]}%) scale(3.2)`,filter:'blur(14px)'}],{duration:1250,delay:i*40,easing:'cubic-bezier(.4,.05,.25,1)',fill:'both'}));
   mw.animate([{filter:'blur(14px)',transform:'scale(1.25)'},{filter:'blur(0px)',transform:'scale(1)'}],{duration:1300,easing:'cubic-bezier(.2,.6,.2,1)',fill:'both'});
   setTimeout(()=>{w.style.visibility='hidden';w.querySelector('.wb').style.opacity=0;w.getAnimations({subtree:true}).forEach(a=>a.cancel());mw.getAnimations().forEach(a=>a.cancel());warping=false},1600);
 }
